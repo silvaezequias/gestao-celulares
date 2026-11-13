@@ -11,6 +11,7 @@ import { DeviceThumb } from '../device/DeviceThumb';
 import { EmptyState, Highlight, KIND_ICONS, SearchField, SourceBadge, WaBadge } from '../ui/bits';
 import { ConfirmSheet, Sheet } from '../ui/Sheet';
 import { CopyButton } from '../phones/PhoneDetailSheet';
+import { SimCard } from './SimCard';
 
 const KINDS: { kind: RecordKind; label: string }[] = [
   { kind: 'chip', label: 'Chip' },
@@ -43,7 +44,8 @@ function matchesStatus(r: NumberRow, s: StatusFilter) {
 
 // ---------- Peças visuais ----------
 
-function SimIcon({ className }: { className?: string }) {
+/** chip antigo (sem operadora) — mantido só pro mostruário comparar */
+export function SimIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 40" className={className} aria-hidden>
       <path d="M6 1h15l10 10v23a5 5 0 0 1-5 5H6a5 5 0 0 1-5-5V6a5 5 0 0 1 5-5Z" fill="#f4f4f5" stroke="#d4d4d8" />
@@ -60,11 +62,22 @@ const TILE: Record<Exclude<RecordKind, 'chip'>, string> = {
   fixo: 'bg-emerald-50 text-emerald-600 ring-emerald-100',
 };
 
-export function KindIcon({ kind, large }: { kind: RecordKind; large?: boolean }) {
-  if (kind === 'chip') return <SimIcon className={large ? 'h-12 w-10 shrink-0' : 'h-10 w-8 shrink-0'} />;
+/** operadora do número: cadastro de números ou, se não houver, o chip no aparelho */
+export function rowCarrier(r: NumberRow): string | undefined {
+  if (r.record?.carrier) return r.record.carrier;
+  for (const u of r.usages) {
+    const chip = u.phone.chips.find((c) => c.id === u.id);
+    if (chip?.carrier) return chip.carrier;
+  }
+  return undefined;
+}
+
+export function KindIcon({ kind, large, carrier }: { kind: RecordKind; large?: boolean; carrier?: string }) {
+  if (kind === 'chip')
+    return <SimCard carrier={carrier} className={`shrink-0 drop-shadow-sm ${large ? 'h-14 w-[45px]' : 'h-11 w-9'}`} />;
   const Icon = KIND_ICONS[kind];
   return (
-    <span className={`grid shrink-0 place-items-center rounded-xl ring-1 ${TILE[kind]} ${large ? 'h-12 w-10' : 'h-10 w-8'}`}>
+    <span className={`grid shrink-0 place-items-center rounded-xl ring-1 ${TILE[kind]} ${large ? 'h-14 w-[45px]' : 'h-11 w-9'}`}>
       <Icon className="h-4 w-4" />
     </span>
   );
@@ -188,7 +201,7 @@ export function NumbersView() {
                 onClick={() => setOpenKey(r.key)}
                 className="flex items-start gap-3.5 rounded-[20px] bg-white p-3.5 text-left shadow-[0_1px_2px_rgba(0,0,0,0.04)] ring-1 ring-zinc-200/70 transition hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.18)] hover:ring-zinc-300 active:scale-[0.99]"
               >
-                <KindIcon kind={r.kind} />
+                <KindIcon kind={r.kind} carrier={rowCarrier(r)} />
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-mono text-[17px] font-semibold tracking-tight text-zinc-900">
                     <Highlight text={formatPhoneNumber(r.number)} query={deferred} />
@@ -287,7 +300,7 @@ function NumberDetailSheet({
       >
         <div className="space-y-5">
           <div className="flex items-center gap-3 rounded-2xl bg-zinc-50 p-4 ring-1 ring-inset ring-zinc-100">
-            <KindIcon kind={row.kind} large />
+            <KindIcon kind={row.kind} carrier={rowCarrier(row)} large />
             <div className="min-w-0 flex-1">
               <p className="font-mono text-xl font-semibold tracking-tight">{formatPhoneNumber(row.number)}</p>
               <p className="text-sm text-zinc-500">{rec?.owner || 'Não cadastrado'}</p>
