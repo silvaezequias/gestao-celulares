@@ -1,12 +1,8 @@
 import { NextResponse } from 'next/server';
+import { withUser } from '../../../../lib/server/auth';
 import { deleteDepartment, invalidate, renameDepartment } from '../../../../lib/server/repo';
 
-interface RouteParams {
-  params: Promise<{ id: string }>;
-}
-
-export async function PATCH(request: Request, { params }: RouteParams) {
-  const { id } = await params;
+export const PATCH = withUser<{ id: string }>(async (request, _user, { id }) => {
   const { name } = await request.json();
   const trimmed = (name ?? '').trim();
   if (!trimmed) {
@@ -15,11 +11,10 @@ export async function PATCH(request: Request, { params }: RouteParams) {
   const department = await renameDepartment(id, trimmed);
   invalidate();
   return NextResponse.json(department);
-}
+});
 
-export async function DELETE(_request: Request, { params }: RouteParams) {
-  const { id } = await params;
+export const DELETE = withUser<{ id: string }>(async (_request, _user, { id }) => {
   await deleteDepartment(id);
   invalidate();
   return NextResponse.json({ ok: true });
-}
+});

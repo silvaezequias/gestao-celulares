@@ -40,30 +40,83 @@ type WhatsAppAssignments {
 }
 
 model Phone {
-  id           String        @id @default(auto()) @map("_id") @db.ObjectId
+  id           String              @id @default(auto()) @map("_id") @db.ObjectId
   name         String
   model        String
   chips        PhoneChip[]
   extraNumbers ExtraNumber[]
   whatsapp     WhatsAppAssignments
   caseColor    String?
-  departmentId String?       @db.ObjectId
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
+  departmentId String?             @db.ObjectId
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
 }
 
 // Cadastro geral de números da empresa (chips, eSIMs, números de API,
 // fixos...), independente de estarem num celular. A ligação com os aparelhos
 // é feita pelos dígitos do número.
 model NumberRecord {
-  id        String     @id @default(auto()) @map("_id") @db.ObjectId
-  number    String // só dígitos, com DDD
-  kind      String // chip | esim | api | fixo | whatsapp
-  carrier   String? // operadora
-  owner     String? // responsável / setor
-  plan      String? // pre | pos
-  recharges DateTime[] // datas de recarga (pré-pago)
-  notes     String?
-  createdAt DateTime   @default(now())
-  updatedAt DateTime   @updatedAt
+  id          String     @id @default(auto()) @map("_id") @db.ObjectId
+  number      String // só dígitos, com DDD
+  kind        String // chip | esim | api | fixo | whatsapp
+  carrier     String? // operadora
+  owner       String? // responsável / setor
+  plan        String? // pre | pos
+  recharges   DateTime[] // datas antigas, só leitura (as novas ficam em Recharge)
+  alertsMuted Boolean? // não alertar sobre recarga deste número
+  mutedReason String? // old | unused | banned
+  notes       String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+// Registro histórico de recargas.
+model Recharge {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  numberId    String   @db.ObjectId
+  date        String // AAAA-MM-DD
+  amountCents Int?
+  notes       String?
+  createdBy   String? // nome de quem registrou
+  createdAt   DateTime @default(now())
+}
+
+// "N dias depois da última recarga, alertar".
+type AlertRule {
+  id      String
+  name    String
+  days    Int
+  level   String // warning | critical
+  carrier String? // vazio = todas as operadoras
+  enabled Boolean
+}
+
+// Documento único (id = "alerts").
+model AlertSettings {
+  id         String      @id @map("_id")
+  rules      AlertRule[]
+  alertNever Boolean // alertar pré-pagos sem nenhuma recarga registrada
+}
+
+// Usuários do sistema. Todos são administradores. O próprio login é o _id,
+// o que garante que não se repita.
+model User {
+  id           String   @id @map("_id")
+  name         String
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+// O _id é o SHA-256 do token do cookie; o token em si nunca é gravado.
+model Session {
+  id        String   @id @map("_id")
+  userId    String
+  expiresAt DateTime
+}
+
+// Contador de tentativas de login (chave com hash).
+model LoginAttempt {
+  id      String   @id @map("_id")
+  count   Int
+  resetAt DateTime
 }

@@ -16,11 +16,22 @@ interface SheetProps {
 
 const SIZES = { sm: 'sm:max-w-sm', md: 'sm:max-w-lg', lg: 'sm:max-w-2xl' };
 
+// Painéis abertos, do mais antigo pro mais novo: o Esc fecha só o de cima.
+const openSheets: symbol[] = [];
+
 // Painel que no celular sobe de baixo (bottom sheet) e no desktop vira um
 // diálogo centralizado.
 export function Sheet({ title, onClose, children, footer, size = 'md', fullOnMobile }: SheetProps) {
+  const [id] = useState(() => Symbol());
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    openSheets.push(id);
+    return () => {
+      openSheets.splice(openSheets.indexOf(id), 1);
+    };
+  }, [id]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && openSheets.at(-1) === id && onClose();
     window.addEventListener('keydown', onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -28,7 +39,7 @@ export function Sheet({ title, onClose, children, footer, size = 'md', fullOnMob
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = prev;
     };
-  }, [onClose]);
+  }, [onClose, id]);
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6">
