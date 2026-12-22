@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { withUser } from '../../../lib/server/auth';
 import { createNumber, getAppData, invalidate } from '../../../lib/server/repo';
 import { NumberRecordDraft } from '../../../lib/phones/types';
 
@@ -7,7 +8,7 @@ export async function GET() {
   return NextResponse.json(numbers);
 }
 
-export async function POST(request: Request) {
+export const POST = withUser(async (request) => {
   const draft: NumberRecordDraft = await request.json();
   if (!draft.number?.replace(/\D/g, '')) {
     return NextResponse.json({ error: 'Número obrigatório' }, { status: 400 });
@@ -20,4 +21,4 @@ export async function POST(request: Request) {
   const rec = await createNumber(draft);
   invalidate();
   return NextResponse.json(rec);
-}
+});

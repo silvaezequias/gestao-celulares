@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { withUser } from '../../../lib/server/auth';
 import { createDepartment, getAppData, invalidate } from '../../../lib/server/repo';
 
 export async function GET() {
@@ -6,7 +7,7 @@ export async function GET() {
   return NextResponse.json(departments);
 }
 
-export async function POST(request: Request) {
+export const POST = withUser(async (request) => {
   const { name } = await request.json();
   const trimmed = (name ?? '').trim();
   if (!trimmed) {
@@ -15,4 +16,4 @@ export async function POST(request: Request) {
   const department = await createDepartment(trimmed);
   invalidate();
   return NextResponse.json(department);
-}
+});

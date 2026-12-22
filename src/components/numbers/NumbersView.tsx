@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useDeferredValue, useMemo, useState } from 'react';
-import { Hash, Pencil, Plus, Search, Trash2 } from 'lucide-react';
+import React, { useCallback, useDeferredValue, useMemo, useState } from 'react';
+import { BellOff, BellRing, CalendarCheck, Hash, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { useStore } from '../../lib/phones/store';
 import { kindInfo, NumberRecord, NumberRecordDraft, RecordKind, NUMBER_KINDS } from '../../lib/phones/types';
 import { numberMatchesQuery } from '../../lib/phones/search';
@@ -12,6 +12,9 @@ import { EmptyState, Highlight, KIND_ICONS, SearchField, SourceBadge, WaBadge } 
 import { ConfirmSheet, Sheet } from '../ui/Sheet';
 import { CopyButton } from '../phones/PhoneDetailSheet';
 import { SimCard } from './SimCard';
+import { mutedLabel, MuteSheet, RechargeBadge, RechargeFormSheet, RechargeHistoryItem } from '../recharges/parts';
+import { useRecharges } from '../recharges/useRecharges';
+import { formatDate } from '../../lib/phones/recharges';
 
 const KINDS: { kind: RecordKind; label: string }[] = [
   { kind: 'chip', label: 'Chip' },
@@ -20,7 +23,7 @@ const KINDS: { kind: RecordKind; label: string }[] = [
 
 const kindLabel = (k: RecordKind) => (k === 'chip' ? 'Chip' : kindInfo(k).label);
 
-type StatusFilter = 'all' | 'no-wa' | 'no-wb' | 'no-both' | 'nophone' | 'unregistered';
+type StatusFilter = 'all' | 'recharge' | 'muted' | 'no-wa' | 'no-wb' | 'no-both' | 'nophone' | 'unregistered';
 
 const usedAsWa = (r: NumberRow) => r.usages.some((u) => u.isNormal);
 const usedAsWb = (r: NumberRow) => r.usages.some((u) => u.isBusiness);
@@ -87,6 +90,7 @@ export function KindIcon({ kind, large, carrier }: { kind: RecordKind; large?: b
 
 export function NumbersView() {
   const { phones, numbers } = useStore();
+  const { statuses } = useRecharges();
   const [query, setQuery] = useState('');
   const deferred = useDeferredValue(query);
   const [kind, setKind] = useState<RecordKind | 'all'>('all');
@@ -107,10 +111,20 @@ export function NumbersView() {
 
   const byKind = useMemo(() => rows.filter((r) => kind === 'all' || r.kind === kind), [rows, kind]);
 
+  const matches = useCallback(
+    (r: NumberRow, s: StatusFilter) =>
+      s === 'recharge'
+        ? !!r.record && !!statuses.get(r.record.id)?.alert
+        : s === 'muted'
+          ? !!r.record && !!statuses.get(r.record.id)?.record.alertsMuted
+          : matchesStatus(r, s),
+    [statuses]
+  );
+
   const list = useMemo(() => {
     const q = deferred.trim().toLowerCase();
     return byKind.filter((r) => {
-      if (!matchesStatus(r, status)) return false;
+      if (!matches(r, status)) return false;
       if (!q) return true;
       return (
         numberMatchesQuery(r.number, q) ||
@@ -119,10 +133,12 @@ export function NumbersView() {
         r.usages.some((u) => u.phone.name.toLowerCase().includes(q) || (u.provider ?? '').toLowerCase().includes(q))
       );
     });
-  }, [byKind, deferred, status]);
+  }, [byKind, deferred, status, matches]);
 
   const statusFilters: { key: StatusFilter; label: string; dots?: string[] }[] = [
     { key: 'all', label: 'Todos' },
+    { key: 'recharge', label: 'Recarga em alerta', dots: ['bg-red-500'] },
+    { key: 'muted', label: 'Alertas desligados', dots: ['bg-zinc-400'] },
     { key: 'no-wa', label: 'Sem WhatsApp', dots: ['bg-emerald-500'] },
     { key: 'no-wb', label: 'Sem Business', dots: ['bg-teal-500'] },
     { key: 'no-both', label: 'Sem WhatsApp e sem Business', dots: ['bg-emerald-500', 'bg-teal-500'] },
@@ -183,7 +199,7 @@ export function NumbersView() {
                 ))}
               </span>
             )}
-            {f.label} <span className="tabular-nums text-zinc-400">{byKind.filter((r) => matchesStatus(r, f.key)).length}</span>
+            {f.label} <span className="tabular-nums text-zinc-400">{byKind.filter((r) => matches(r, f.key)).length}</span>
           </button>
         ))}
       </div>
@@ -220,6 +236,7 @@ export function NumbersView() {
                     {r.kind !== 'chip' && <SourceBadge source={r.kind} />}
                     {r.usages.some((u) => u.isNormal) && <WaBadge kind="normal" />}
                     {r.usages.some((u) => u.isBusiness) && <WaBadge kind="business" />}
+                    {r.record && <RechargeBadge status={statuses.get(r.record.id)} />}
                   </div>
                 </div>
               </button>
@@ -270,8 +287,13 @@ function NumberDetailSheet({
   onEdit: (record?: NumberRecord, prefill?: Partial<NumberRecordDraft>) => void;
 }) {
   const { departmentById, removeNumber } = useStore();
+  const { statuses, history } = useRecharges();
   const [confirming, setConfirming] = useState(false);
+  const [recharging, setRecharging] = useState(false);
+  const [muting, setMuting] = useState(false);
   const rec = row.record;
+  const status = rec && statuses.get(rec.id);
+  const recharges = (rec && history.get(rec.id)) ?? [];
 
   return (
     <>
@@ -284,9 +306,14 @@ function NumberDetailSheet({
               <button onClick={() => setConfirming(true)} className="btn-secondary w-12 px-0 text-red-600" aria-label="Excluir número">
                 <Trash2 className="h-4 w-4" />
               </button>
-              <button onClick={() => onEdit(rec)} className="btn-primary flex-1">
+              <button onClick={() => onEdit(rec)} className={`flex-1 ${status ? 'btn-secondary' : 'btn-primary'}`}>
                 <Pencil className="h-4 w-4" /> Editar
               </button>
+              {status && (
+                <button onClick={() => setRecharging(true)} className="btn-primary flex-[1.6]">
+                  <CalendarCheck className="h-4 w-4" /> Registrar recarga
+                </button>
+              )}
             </div>
           ) : (
             <button
@@ -306,6 +333,7 @@ function NumberDetailSheet({
               <p className="text-sm text-zinc-500">{rec?.owner || 'Não cadastrado'}</p>
               <div className="mt-1 flex flex-wrap gap-1">
                 <SourceBadge source={row.kind} size="md" />
+                <RechargeBadge status={status} />
               </div>
             </div>
             <CopyButton value={row.number.replace(/\D/g, '')} />
@@ -317,6 +345,8 @@ function NumberDetailSheet({
                 ['Tipo', kindLabel(rec.kind)],
                 ['Operadora', rec.carrier || '—'],
                 ['Plano', rec.kind === 'fixo' ? '—' : rec.plan === 'pos' ? 'Pós-pago' : 'Pré-pago'],
+                ...(status?.last ? [['Última recarga', formatDate(status.last.date)]] : []),
+                ...(status?.next ? [['Próximo alerta', formatDate(status.next.date)]] : []),
               ].map(([k, v]) => (
                 <div key={k} className="rounded-xl bg-zinc-50 px-3 py-2 ring-1 ring-inset ring-zinc-100">
                   <dt className="text-[11px] font-medium text-zinc-400">{k}</dt>
@@ -330,6 +360,37 @@ function NumberDetailSheet({
                 </div>
               )}
             </dl>
+          )}
+
+          {status && rec && (
+            <button
+              onClick={() => setMuting(true)}
+              className="flex w-full items-center gap-3 rounded-2xl p-3.5 text-left ring-1 ring-zinc-200/70 transition hover:bg-zinc-50"
+            >
+              {rec.alertsMuted ? <BellOff className="h-4 w-4 text-zinc-400" /> : <BellRing className="h-4 w-4 text-zinc-600" />}
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-medium">
+                  {rec.alertsMuted ? 'Alertas de recarga desligados' : 'Alertas de recarga ligados'}
+                </span>
+                {rec.mutedReason && <span className="block text-xs text-zinc-500">Motivo: {mutedLabel(rec).toLowerCase()}</span>}
+              </span>
+              <span className="text-xs font-semibold text-accent">{rec.alertsMuted ? 'Alterar' : 'Não alertar'}</span>
+            </button>
+          )}
+
+          {(status || recharges.length > 0) && (
+            <div>
+              <p className="label">Histórico de recargas</p>
+              {recharges.length === 0 ? (
+                <p className="text-sm text-zinc-400">Nenhuma recarga registrada.</p>
+              ) : (
+                <ul className="max-h-64 divide-y divide-zinc-100 overflow-y-auto rounded-2xl ring-1 ring-zinc-200/70">
+                  {recharges.map((r) => (
+                    <RechargeHistoryItem key={r.id} recharge={r} />
+                  ))}
+                </ul>
+              )}
+            </div>
           )}
 
           <div>
@@ -365,13 +426,16 @@ function NumberDetailSheet({
         </div>
       </Sheet>
 
+      {recharging && rec && <RechargeFormSheet number={rec} onClose={() => setRecharging(false)} />}
+      {muting && rec && <MuteSheet number={rec} onClose={() => setMuting(false)} />}
       {confirming && rec && (
         <ConfirmSheet
           title="Excluir número?"
           message={
             <>
               O cadastro de <strong className="font-semibold text-zinc-800">{formatPhoneNumber(rec.number)}</strong> será
-              excluído. Os celulares que usam esse número não são alterados.
+              excluído{recharges.length > 0 && `, junto com o histórico de recargas (${recharges.length})`}. Os celulares que usam
+              esse número não são alterados.
             </>
           }
           onClose={() => setConfirming(false)}
@@ -420,6 +484,8 @@ function NumberFormSheet({
       owner: owner.trim() || undefined,
       plan: kind === 'fixo' ? undefined : plan,
       notes: notes.trim() || undefined,
+      alertsMuted: base.alertsMuted,
+      mutedReason: base.mutedReason,
     };
     setSaving(true);
     setError(null);
@@ -520,7 +586,6 @@ function NumberFormSheet({
             </div>
           </div>
         )}
-
 
         <div>
           <label className="label">Observações</label>

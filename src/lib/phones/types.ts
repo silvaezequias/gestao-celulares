@@ -79,9 +79,65 @@ export interface NumberRecord {
   owner?: string;
   plan?: 'pre' | 'pos';
   notes?: string;
+  /** não alertar sobre recarga deste número */
+  alertsMuted?: boolean;
+  /** por que os alertas estão desligados (opcional) */
+  mutedReason?: MutedReason;
   createdAt: string;
   updatedAt: string;
 }
 
+export type MutedReason = 'old' | 'unused' | 'banned';
+
+export const MUTED_REASONS: { reason: MutedReason; label: string; hint: string }[] = [
+  { reason: 'old', label: 'Número antigo', hint: 'Foi substituído, mas continua no cadastro.' },
+  { reason: 'unused', label: 'Sem uso', hint: 'Ninguém está usando este número.' },
+  { reason: 'banned', label: 'Banido', hint: 'Bloqueado pelo WhatsApp ou pela operadora.' },
+];
+
 export type NumberRecordDraft = Omit<NumberRecord, 'id' | 'createdAt' | 'updatedAt'>;
 
+export interface Recharge {
+  id: string;
+  numberId: string;
+  /** AAAA-MM-DD */
+  date: string;
+  amountCents?: number;
+  notes?: string;
+  createdBy?: string;
+}
+
+export type RechargeDraft = Pick<Recharge, 'numberId' | 'date' | 'amountCents' | 'notes'>;
+
+export type AlertLevel = 'warning' | 'critical';
+
+export interface AlertRule {
+  id: string;
+  name: string;
+  /** dias depois da última recarga */
+  days: number;
+  level: AlertLevel;
+  /** vazio = todas as operadoras */
+  carrier?: string;
+  enabled: boolean;
+}
+
+export interface AlertSettings {
+  rules: AlertRule[];
+  /** alertar pré-pagos sem nenhuma recarga registrada */
+  alertNever: boolean;
+}
+
+export interface AppData {
+  phones: Phone[];
+  departments: Department[];
+  numbers: NumberRecord[];
+  recharges: Recharge[];
+  alertSettings: AlertSettings;
+}
+
+export interface AppUser {
+  /** login (minúsculo) */
+  id: string;
+  name: string;
+}

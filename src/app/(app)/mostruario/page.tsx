@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { ChipShowcase } from '../../components/numbers/ChipShowcase';
+import { ChipShowcase } from '../../../components/numbers/ChipShowcase';
 
 // Página de mostruário pra aprovar visuais novos. Só existe no ambiente de
 // desenvolvimento — em produção responde 404.
