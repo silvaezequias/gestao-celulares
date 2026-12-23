@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AlertCircle, CheckCircle2, Hash, LayoutDashboard, LogIn, LogOut, Smartphone, Tags, UserRound, UsersRound, Wallet } from 'lucide-react';
 import { useStore } from '../../lib/phones/store';
+import { AppLogo } from '../ui/AppLogo';
 import { useRecharges } from '../recharges/useRecharges';
 
 const NAV = [
@@ -18,7 +19,7 @@ const NAV = [
 function AlertCount({ count, className = '' }: { count: number; className?: string }) {
   if (!count) return null;
   return (
-    <span className={`grid h-4 min-w-4 place-items-center rounded-full bg-red-600 px-1 text-[10px] font-bold leading-none text-white ${className}`}>
+    <span className={`grid h-4 min-w-4 place-items-center rounded-full bg-black px-1 ring-1 ring-white text-[10px] font-bold leading-none text-white ${className}`}>
       {count > 99 ? '99+' : count}
       <span className="sr-only"> em alerta</span>
     </span>
@@ -41,7 +42,7 @@ function UserMenu() {
 
   if (!user) {
     return (
-      <button onClick={() => void login()} className="btn-secondary h-9 bg-zinc-200/60 px-3.5 text-[13px]">
+      <button onClick={() => void login()} className="btn-secondary h-9 bg-zinc-800 px-3.5 text-[13px] text-white hover:bg-zinc-700">
         <LogIn className="h-4 w-4" /> Entrar
       </button>
     );
@@ -54,14 +55,14 @@ function UserMenu() {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-label="Menu do usuário"
-        className="grid h-9 w-9 place-items-center rounded-full bg-zinc-200/60 text-zinc-600 transition hover:bg-zinc-200"
+        className="grid h-9 w-9 place-items-center rounded-full bg-zinc-800 text-white transition hover:bg-zinc-700"
       >
         <UserRound className="h-[18px] w-[18px]" />
       </button>
       {open && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-          <div className="anim-pop absolute right-0 top-11 z-20 w-56 rounded-2xl bg-white p-1.5 shadow-xl ring-1 ring-zinc-200">
+          <div className="anim-pop absolute right-0 top-11 z-20 w-56 rounded-2xl bg-white p-1.5 text-zinc-900 shadow-xl ring-1 ring-zinc-200">
             <p className="truncate px-3 pt-2 text-sm font-semibold">{user.name}</p>
             <p className="truncate px-3 pb-2 text-xs text-zinc-500">{user.id}</p>
             <Link href="/acessos" onClick={() => setOpen(false)} className={item}>
@@ -85,22 +86,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <header className="app-chrome sticky top-0 z-30 border-b border-zinc-200/70 bg-[#f6f7f9]/80 backdrop-blur-xl">
+      <header className="app-chrome sticky top-0 z-30 bg-black text-white">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="grid h-8 w-8 place-items-center rounded-[10px] bg-zinc-900 text-white">
-              <Smartphone className="h-4 w-4" strokeWidth={2.2} />
-            </span>
-            <span className="text-[15px] font-semibold tracking-tight md:hidden lg:inline">Gestão de Celulares</span>
+            <AppLogo size={32} />
+            <span className="text-lg font-bold tracking-tight md:hidden lg:inline">Gestão de Celulares</span>
           </Link>
 
-          <nav className="hidden items-center gap-1 rounded-full bg-zinc-200/60 p-1 md:flex">
+          <nav className="hidden items-center gap-1 md:flex">
             {NAV.map(({ href, label, icon: Icon }) => (
               <Link
                 key={href}
                 href={href}
-                className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium transition lg:px-4 ${
-                  isActive(href) ? 'bg-white text-zinc-900 shadow-sm' : 'text-zinc-500 hover:text-zinc-900'
+                className={`flex items-center gap-2 rounded-xl px-3 py-1.5 text-sm font-medium transition lg:px-4 ${
+                  isActive(href) ? 'bg-white text-black' : 'text-zinc-300 hover:bg-zinc-800'
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -148,9 +147,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className="anim-pop flex items-center gap-2 rounded-full bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white shadow-lg"
           >
             {t.tone === 'ok' ? (
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+              <CheckCircle2 className="h-4 w-4 text-white" />
             ) : (
-              <AlertCircle className="h-4 w-4 text-red-400" />
+              <AlertCircle className="h-4 w-4 text-white" />
             )}
             {t.message}
           </div>

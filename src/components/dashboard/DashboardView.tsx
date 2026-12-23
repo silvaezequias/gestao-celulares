@@ -113,7 +113,7 @@ export function DashboardView() {
         >
           {alerts.length === 0 && (
             <p className="mb-2 flex items-center gap-2 text-sm text-zinc-500">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Nenhum número em alerta.
+              <CheckCircle2 className="h-4 w-4 text-zinc-900" /> Nenhum número em alerta.
             </p>
           )}
           <ul className="-mx-4 divide-y divide-zinc-100">

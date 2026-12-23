@@ -63,7 +63,7 @@ export function RechargesView() {
             </h2>
             {alerts.length === 0 ? (
               <p className="flex items-center gap-2 rounded-3xl bg-white px-4 py-4 text-sm text-zinc-500 ring-1 ring-zinc-200/70">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Nenhum número precisa de recarga agora.
+                <CheckCircle2 className="h-4 w-4 text-zinc-900" /> Nenhum número precisa de recarga agora.
               </p>
             ) : (
               <ul className="max-h-[32rem] divide-y divide-zinc-100 overflow-y-auto rounded-3xl bg-white ring-1 ring-zinc-200/70">

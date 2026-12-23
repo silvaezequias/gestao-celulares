@@ -26,13 +26,12 @@ function uid(): string {
 }
 
 function WaToggle({ kind, active, onClick }: { kind: 'normal' | 'business'; active: boolean; onClick: () => void }) {
-  const on = kind === 'normal' ? 'bg-emerald-600 text-white ring-emerald-600' : 'bg-teal-600 text-white ring-teal-600';
   return (
     <button
       type="button"
       onClick={onClick}
       className={`inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-xs font-semibold ring-1 transition ${
-        active ? on : 'bg-white text-zinc-500 ring-zinc-200 hover:ring-zinc-300'
+        active ? 'bg-zinc-900 text-white ring-zinc-900' : 'bg-white text-zinc-500 ring-zinc-200 hover:ring-zinc-300'
       }`}
     >
       {active && <Check className="h-3 w-3" />}
@@ -195,7 +194,7 @@ export function PhoneFormSheet({
       fullOnMobile
       footer={
         <div className="flex items-center gap-2">
-          {error && <p className="mr-auto hidden text-sm text-red-600 sm:block">{error}</p>}
+          {error && <p className="mr-auto hidden text-sm font-semibold text-zinc-900 sm:block">{error}</p>}
           <button type="button" onClick={onClose} className="btn-secondary flex-1 sm:flex-none">
             Cancelar
           </button>
@@ -415,7 +414,7 @@ export function PhoneFormSheet({
                   <button
                     type="button"
                     onClick={() => removeExtra(x.id)}
-                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-zinc-400 transition hover:bg-red-50 hover:text-red-600"
+                    className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-zinc-400 transition hover:bg-zinc-200 hover:text-zinc-900"
                     aria-label="Remover número"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -462,7 +461,7 @@ export function PhoneFormSheet({
           ))}
         </datalist>
 
-        {error && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700 sm:hidden">{error}</p>}
+        {error && <p className="rounded-xl bg-white px-3 py-2 text-sm font-semibold text-zinc-900 ring-2 ring-zinc-900 sm:hidden">{error}</p>}
       </form>
     </Sheet>
   );

@@ -2,8 +2,8 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Smartphone } from 'lucide-react';
 import { AppUser } from '../../lib/phones/types';
+import { AppLogo } from '../ui/AppLogo';
 import { Sheet } from '../ui/Sheet';
 
 type Mode = 'login' | 'setup';
@@ -59,7 +59,7 @@ export function LoginFields({
       />
       {setup && <Field label="Repita a senha" name="confirm" type="password" autoComplete="new-password" />}
       {error && (
-        <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">
+        <p role="alert" className="rounded-xl bg-white px-3 py-2 text-sm font-semibold text-zinc-900 ring-2 ring-zinc-900">
           {error}
         </p>
       )}
@@ -85,9 +85,9 @@ export function LoginForm({ mode, needsToken, tokenMissing }: { mode: Mode; need
   return (
     <main className="grid min-h-dvh place-items-center px-4 py-10">
       <div className="w-full max-w-sm">
-        <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-zinc-900 text-white">
-          <Smartphone className="h-6 w-6" strokeWidth={2.2} />
-        </span>
+        <div className="flex justify-center">
+          <AppLogo size={56} />
+        </div>
         <h1 className="mt-4 text-center text-xl font-semibold tracking-tight">
           {setup ? 'Primeiro acesso' : 'Gestão de Celulares'}
         </h1>
@@ -96,7 +96,7 @@ export function LoginForm({ mode, needsToken, tokenMissing }: { mode: Mode; need
         </p>
 
         {setup && tokenMissing ? (
-          <p className="mt-6 rounded-2xl bg-amber-50 p-4 text-sm leading-relaxed text-amber-900 ring-1 ring-amber-600/20">
+          <p className="mt-6 rounded-2xl bg-zinc-100 p-4 text-sm leading-relaxed text-zinc-900 ring-1 ring-zinc-200">
             Defina a variável de ambiente <code className="font-mono font-semibold">SETUP_TOKEN</code> no servidor (na
             Vercel: Settings → Environment Variables), publique de novo e volte aqui para criar o primeiro usuário.
           </p>

@@ -1,12 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --color-accent: #2f5bea;
-  --color-accent-strong: #2448c7;
-  --color-wa: #16a34a;
-  --color-wab: #0d9488;
+  --color-accent: #000000;
+  --color-accent-strong: #5e5e5e;
+  /* Identidade visual da Magistral Prime: preto, branco e cinzas neutros.
+     As classes zinc-* do Tailwind passam a usar os cinzas do padrão. */
+  --color-zinc-50: #f7f7f7;
+  --color-zinc-100: #f3f3f3;
+  --color-zinc-200: #e2e2e2;
+  --color-zinc-300: #cfcfcf;
+  --color-zinc-400: #757575;
+  --color-zinc-500: #5e5e5e;
+  --color-zinc-600: #4a4a4a;
+  --color-zinc-700: #333333;
+  --color-zinc-800: #242424;
+  --color-zinc-900: #000000;
+  --color-zinc-950: #000000;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 0.75rem;
 }
 
 html {
@@ -15,8 +29,8 @@ html {
 }
 
 body {
-  background: #f6f7f9;
-  color: #18181b;
+  background: #ffffff;
+  color: #000000;
 }
 
 /* barra de rolagem horizontal escondida (filtros de departamento no mobile) */
@@ -50,10 +64,10 @@ body {
     @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-zinc-100 px-4 text-sm font-semibold text-zinc-700 transition hover:bg-zinc-200 active:scale-[0.98] disabled:opacity-50;
   }
   .btn-danger {
-    @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-red-600 px-4 text-sm font-semibold text-white transition hover:bg-red-700 active:scale-[0.98] disabled:opacity-50;
+    @apply inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-zinc-900 bg-white px-4 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-900 hover:text-white active:scale-[0.98] disabled:opacity-50;
   }
   .field {
-    @apply h-11 w-full rounded-xl border border-zinc-200 bg-white px-3.5 text-[16px] text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-zinc-400 focus:ring-4 focus:ring-zinc-900/5 sm:text-sm;
+    @apply h-11 w-full rounded-xl border-2 border-transparent bg-zinc-100 px-3.5 text-[16px] text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-zinc-900 focus:bg-white sm:text-sm;
   }
   .label {
     @apply mb-1.5 block text-[13px] font-medium text-zinc-500;
@@ -61,3 +75,6 @@ body {
 }
 
 button { cursor: pointer; }
+h1 { font-weight: 700 !important; letter-spacing: -0.02em; }
+:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+.app-logo { display: block; flex: none; border-radius: 23%; box-shadow: 0 0 0 1px #444; }

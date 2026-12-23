@@ -58,7 +58,7 @@ export function DepartmentsSheet({ onClose }: { onClose: () => void }) {
                       if (e.key === 'Escape') setEditingId(null);
                     }}
                   />
-                  <button onClick={saveRename} className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-emerald-600 hover:bg-emerald-50" aria-label="Salvar nome">
+                  <button onClick={saveRename} className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-zinc-900 hover:bg-zinc-100" aria-label="Salvar nome">
                     <Check className="h-4 w-4" />
                   </button>
                 </>
@@ -78,7 +78,7 @@ export function DepartmentsSheet({ onClose }: { onClose: () => void }) {
                   </button>
                   <button
                     onClick={() => setDeleting(d)}
-                    className="grid h-9 w-9 place-items-center rounded-full text-zinc-400 hover:bg-red-50 hover:text-red-600"
+                    className="grid h-9 w-9 place-items-center rounded-full text-zinc-400 hover:bg-zinc-200 hover:text-zinc-900"
                     aria-label={`Excluir ${d.name}`}
                   >
                     <Trash2 className="h-3.5 w-3.5" />

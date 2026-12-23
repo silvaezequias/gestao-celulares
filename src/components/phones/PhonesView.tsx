@@ -18,10 +18,10 @@ type WaFilter = 'all' | 'no-wa' | 'no-wb';
 const hasNumber = (p: Phone, id?: string) =>
   !!id && [...p.chips, ...p.extraNumbers].some((n) => n.id === id && n.number.trim());
 
-const WA_FILTERS: { key: WaFilter; label: string; dot?: string }[] = [
+const WA_FILTERS: { key: WaFilter; label: string }[] = [
   { key: 'all', label: 'Todos' },
-  { key: 'no-wa', label: 'Sem WhatsApp', dot: 'bg-emerald-500' },
-  { key: 'no-wb', label: 'Sem Business', dot: 'bg-teal-500' },
+  { key: 'no-wa', label: 'Sem WhatsApp' },
+  { key: 'no-wb', label: 'Sem Business' },
 ];
 
 function matchesWa(p: Phone, f: WaFilter) {
@@ -151,7 +151,6 @@ export function PhonesView() {
               waFilter === f.key ? 'bg-zinc-200 text-zinc-900' : 'text-zinc-500 hover:bg-zinc-100'
             }`}
           >
-            {f.dot && <span className={`h-1.5 w-1.5 rounded-full ${f.dot}`} />}
             {f.label} <span className="tabular-nums text-zinc-400">{inDept.filter((p) => matchesWa(p, f.key)).length}</span>
           </button>
         ))}

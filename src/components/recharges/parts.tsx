@@ -12,8 +12,8 @@ export const daysText = (n: number) => (n === 0 ? 'hoje' : n === 1 ? 'há 1 dia'
 export const inDaysText = (n: number) => (n === 1 ? 'amanhã' : `em ${n} dias`);
 
 const LEVEL: Record<AlertLevel, { icon: React.ElementType; cls: string }> = {
-  critical: { icon: CircleAlert, cls: 'bg-red-50 text-red-700 ring-red-600/15' },
-  warning: { icon: AlertTriangle, cls: 'bg-amber-50 text-amber-800 ring-amber-600/20' },
+  critical: { icon: CircleAlert, cls: 'bg-zinc-900 text-white ring-zinc-900' },
+  warning: { icon: AlertTriangle, cls: 'bg-white text-zinc-900 ring-zinc-900' },
 };
 
 /** motivo de os alertas estarem desligados */
@@ -41,7 +41,7 @@ export function RechargeBadge({ status }: { status?: RechargeStatus }) {
   }
   if (!status.last) return null;
   return (
-    <span className={`${base} bg-emerald-50 text-emerald-700 ring-emerald-600/15`}>
+    <span className={`${base} bg-zinc-100 text-zinc-600 ring-zinc-200`}>
       <CheckCircle2 className="h-2.5 w-2.5" /> Recarga em dia
     </span>
   );
@@ -161,7 +161,7 @@ export function RechargeHistoryItem({ recharge, number }: { recharge: Recharge; 
       </span>
       <button
         onClick={() => setConfirming(true)}
-        className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-zinc-400 transition hover:bg-red-50 hover:text-red-600"
+        className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-zinc-400 transition hover:bg-zinc-200 hover:text-zinc-900"
         aria-label={`Excluir recarga de ${formatDate(recharge.date)}`}
       >
         <Trash2 className="h-4 w-4" />
@@ -249,7 +249,7 @@ export function RechargeFormSheet({ number, onClose }: { number?: NumberRecord; 
           <input className="field" maxLength={500} value={notes} onChange={(e) => setNotes(e.target.value)} />
         </label>
         {error && (
-          <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">
+          <p role="alert" className="rounded-xl bg-white px-3 py-2 text-sm font-semibold text-zinc-900 ring-2 ring-zinc-900">
             {error}
           </p>
         )}
@@ -321,7 +321,7 @@ export function AlertSettingsSheet({ onClose }: { onClose: () => void }) {
               <button
                 type="button"
                 onClick={() => setRules((prev) => prev.filter((x) => x.id !== r.id))}
-                className="grid h-8 w-8 place-items-center rounded-full text-zinc-400 hover:bg-red-50 hover:text-red-600"
+                className="grid h-8 w-8 place-items-center rounded-full text-zinc-400 hover:bg-zinc-200 hover:text-zinc-900"
                 aria-label={`Remover alerta ${r.name}`}
               >
                 <Trash2 className="h-4 w-4" />
@@ -388,7 +388,7 @@ export function AlertSettingsSheet({ onClose }: { onClose: () => void }) {
           Alertar números pré-pagos que ainda não têm nenhuma recarga registrada
         </label>
         {error && (
-          <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">
+          <p role="alert" className="rounded-xl bg-white px-3 py-2 text-sm font-semibold text-zinc-900 ring-2 ring-zinc-900">
             {error}
           </p>
         )}

@@ -451,7 +451,7 @@ export const LabelsView: React.FC = () => {
           width: 12px;
           height: 22px;
           border-radius: 3px;
-          background: #2563eb;
+          background: #000000;
           border: 2px solid white;
           box-shadow: 0 1px 3px rgba(0,0,0,0.35);
           cursor: grab;
@@ -463,7 +463,7 @@ export const LabelsView: React.FC = () => {
           width: 12px;
           height: 22px;
           border-radius: 3px;
-          background: #2563eb;
+          background: #000000;
           border: 2px solid white;
           box-shadow: 0 1px 3px rgba(0,0,0,0.35);
           cursor: grab;
@@ -489,7 +489,7 @@ export const LabelsView: React.FC = () => {
           right: 0;
           top: 50%;
           height: 2px;
-          background: #2563eb;
+          background: #000000;
           opacity: 0.85;
           transform: translateY(-50%);
         }
@@ -507,7 +507,7 @@ export const LabelsView: React.FC = () => {
           bottom: 0;
           left: 50%;
           width: 2px;
-          background: #2563eb;
+          background: #000000;
           opacity: 0.85;
           transform: translateX(-50%);
         }
@@ -518,7 +518,7 @@ export const LabelsView: React.FC = () => {
           transform: translateY(-50%);
           border-top: 9px solid transparent;
           border-bottom: 9px solid transparent;
-          border-right: 13px solid #2563eb;
+          border-right: 13px solid #000000;
         }
         .margin-guide-handle-top {
           top: 8px;
@@ -526,14 +526,14 @@ export const LabelsView: React.FC = () => {
           transform: translateX(-50%);
           border-left: 9px solid transparent;
           border-right: 9px solid transparent;
-          border-bottom: 13px solid #2563eb;
+          border-bottom: 13px solid #000000;
         }
         .margin-guide-value {
           position: absolute;
           left: 26px;
           top: 50%;
           transform: translateY(-50%);
-          background: #2563eb;
+          background: #000000;
           color: white;
           font-size: 13px;
           font-weight: 700;

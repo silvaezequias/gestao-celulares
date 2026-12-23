@@ -29,7 +29,7 @@ export function CopyButton({ value }: { value: string }) {
       className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700"
       aria-label="Copiar número"
     >
-      {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
+      {copied ? <Check className="h-4 w-4 text-zinc-900" /> : <Copy className="h-4 w-4" />}
     </button>
   );
 }
@@ -50,7 +50,7 @@ export function PhoneDetailSheet({ phone, onClose, onEdit }: { phone: Phone; onC
         title={<span className="text-zinc-400 text-sm font-medium">Detalhes</span>}
         footer={
           <div className="flex gap-2">
-            <button onClick={() => setConfirming(true)} className="btn-secondary w-12 px-0 text-red-600" aria-label="Excluir">
+            <button onClick={() => setConfirming(true)} className="btn-secondary w-12 px-0 text-zinc-900" aria-label="Excluir">
               <Trash2 className="h-4 w-4" />
             </button>
             <button onClick={onEdit} className="btn-primary flex-1">
@@ -90,7 +90,7 @@ export function PhoneDetailSheet({ phone, onClose, onEdit }: { phone: Phone; onC
                     {n.isNormal && <WaBadge kind="normal" size="md" />}
                     {n.isBusiness && <WaBadge kind="business" size="md" />}
                     {others.length > 0 && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700 ring-1 ring-amber-600/15">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2 py-0.5 text-[11px] font-semibold text-zinc-900 ring-1 ring-zinc-200">
                         <ArrowLeftRight className="h-3 w-3" />
                         Também em {others.map((o) => o.phone.name).filter((v, i, a) => a.indexOf(v) === i).join(', ')}
                       </span>

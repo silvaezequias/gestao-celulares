@@ -16,10 +16,10 @@ export type NumberSource = 'chip' | NumberKind;
 
 const SOURCE_STYLE: Record<NumberSource, string> = {
   chip: 'bg-zinc-100 text-zinc-600',
-  whatsapp: 'bg-sky-50 text-sky-700 ring-1 ring-sky-600/15',
-  api: 'bg-violet-50 text-violet-700 ring-1 ring-violet-600/15',
-  esim: 'bg-orange-50 text-orange-700 ring-1 ring-orange-600/15',
-  fixo: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-600/15',
+  whatsapp: 'bg-white text-zinc-900 ring-1 ring-zinc-300',
+  api: 'bg-white text-zinc-900 ring-1 ring-zinc-300',
+  esim: 'bg-white text-zinc-900 ring-1 ring-zinc-300',
+  fixo: 'bg-white text-zinc-900 ring-1 ring-zinc-300',
 };
 
 // Selo que indica de onde vem o número (chip físico, eSIM, API...).
@@ -43,7 +43,7 @@ export function Highlight({ text, query }: { text: string; query?: string }) {
   return (
     <>
       {text.slice(0, start)}
-      <mark className="rounded-[4px] bg-amber-200/80 px-0.5 text-zinc-900">{text.slice(start, end)}</mark>
+      <mark className="rounded-[4px] bg-zinc-200 px-0.5 text-zinc-900">{text.slice(start, end)}</mark>
       {text.slice(end)}
     </>
   );
@@ -52,13 +52,13 @@ export function Highlight({ text, query }: { text: string; query?: string }) {
 export function WaBadge({ kind, size = 'sm' }: { kind: 'normal' | 'business'; size?: 'sm' | 'md' }) {
   const cls = size === 'md' ? 'px-2 py-0.5 text-[11px]' : 'px-1.5 py-px text-[10px]';
   return kind === 'normal' ? (
-    <span className={`inline-flex items-center gap-1 rounded-full bg-emerald-50 font-semibold text-emerald-700 ring-1 ring-emerald-600/15 ${cls}`}>
-      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+    <span className={`inline-flex items-center gap-1 rounded-full bg-zinc-100 font-semibold text-zinc-900 ring-1 ring-zinc-200 ${cls}`}>
+      <span className="h-1.5 w-1.5 rounded-full bg-zinc-900" />
       WhatsApp
     </span>
   ) : (
-    <span className={`inline-flex items-center gap-1 rounded-full bg-teal-50 font-semibold text-teal-700 ring-1 ring-teal-600/15 ${cls}`}>
-      <span className="h-1.5 w-1.5 rounded-full bg-teal-500" />
+    <span className={`inline-flex items-center gap-1 rounded-full bg-zinc-100 font-semibold text-zinc-900 ring-1 ring-zinc-200 ${cls}`}>
+      <span className="h-1.5 w-1.5 rounded-full border border-zinc-900 bg-white" />
       Business
     </span>
   );
@@ -82,7 +82,7 @@ export function SearchField({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="h-12 w-full rounded-2xl border border-zinc-200 bg-white pl-11 pr-11 text-[16px] text-zinc-900 shadow-[0_1px_2px_rgba(0,0,0,0.03)] outline-none transition placeholder:text-zinc-400 focus:border-zinc-300 focus:ring-4 focus:ring-zinc-900/5 sm:text-[15px] [&::-webkit-search-cancel-button]:hidden"
+        className="h-12 w-full rounded-2xl border-2 border-transparent bg-zinc-100 pl-11 pr-11 text-[16px] text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-zinc-900 focus:bg-white sm:text-[15px] [&::-webkit-search-cancel-button]:hidden"
       />
       {value && (
         <button

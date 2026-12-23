@@ -59,10 +59,10 @@ export function SimIcon({ className }: { className?: string }) {
 }
 
 const TILE: Record<Exclude<RecordKind, 'chip'>, string> = {
-  whatsapp: 'bg-sky-50 text-sky-600 ring-sky-100',
-  api: 'bg-violet-50 text-violet-600 ring-violet-100',
-  esim: 'bg-orange-50 text-orange-600 ring-orange-100',
-  fixo: 'bg-emerald-50 text-emerald-600 ring-emerald-100',
+  whatsapp: 'bg-zinc-100 text-zinc-900 ring-zinc-200',
+  api: 'bg-zinc-100 text-zinc-900 ring-zinc-200',
+  esim: 'bg-zinc-100 text-zinc-900 ring-zinc-200',
+  fixo: 'bg-zinc-100 text-zinc-900 ring-zinc-200',
 };
 
 /** operadora do número: cadastro de números ou, se não houver, o chip no aparelho */
@@ -135,13 +135,13 @@ export function NumbersView() {
     });
   }, [byKind, deferred, status, matches]);
 
-  const statusFilters: { key: StatusFilter; label: string; dots?: string[] }[] = [
+  const statusFilters: { key: StatusFilter; label: string }[] = [
     { key: 'all', label: 'Todos' },
-    { key: 'recharge', label: 'Recarga em alerta', dots: ['bg-red-500'] },
-    { key: 'muted', label: 'Alertas desligados', dots: ['bg-zinc-400'] },
-    { key: 'no-wa', label: 'Sem WhatsApp', dots: ['bg-emerald-500'] },
-    { key: 'no-wb', label: 'Sem Business', dots: ['bg-teal-500'] },
-    { key: 'no-both', label: 'Sem WhatsApp e sem Business', dots: ['bg-emerald-500', 'bg-teal-500'] },
+    { key: 'recharge', label: 'Recarga em alerta' },
+    { key: 'muted', label: 'Alertas desligados' },
+    { key: 'no-wa', label: 'Sem WhatsApp' },
+    { key: 'no-wb', label: 'Sem Business' },
+    { key: 'no-both', label: 'Sem WhatsApp e sem Business' },
     { key: 'nophone', label: 'Fora de aparelho' },
     { key: 'unregistered', label: 'Não cadastrados' },
   ];
@@ -192,13 +192,6 @@ export function NumbersView() {
               status === f.key ? 'bg-zinc-200 text-zinc-900' : 'text-zinc-500 hover:bg-zinc-100'
             }`}
           >
-            {f.dots && (
-              <span className="flex -space-x-0.5">
-                {f.dots.map((d) => (
-                  <span key={d} className={`h-1.5 w-1.5 rounded-full ring-1 ring-white ${d}`} />
-                ))}
-              </span>
-            )}
             {f.label} <span className="tabular-nums text-zinc-400">{byKind.filter((r) => matches(r, f.key)).length}</span>
           </button>
         ))}
@@ -303,7 +296,7 @@ function NumberDetailSheet({
         footer={
           rec ? (
             <div className="flex gap-2">
-              <button onClick={() => setConfirming(true)} className="btn-secondary w-12 px-0 text-red-600" aria-label="Excluir número">
+              <button onClick={() => setConfirming(true)} className="btn-secondary w-12 px-0 text-zinc-900" aria-label="Excluir número">
                 <Trash2 className="h-4 w-4" />
               </button>
               <button onClick={() => onEdit(rec)} className={`flex-1 ${status ? 'btn-secondary' : 'btn-primary'}`}>
@@ -504,7 +497,7 @@ function NumberFormSheet({
       fullOnMobile
       footer={
         <div className="flex items-center gap-2">
-          {error && <p className="mr-auto hidden text-sm text-red-600 sm:block">{error}</p>}
+          {error && <p className="mr-auto hidden text-sm font-semibold text-zinc-900 sm:block">{error}</p>}
           <button type="button" onClick={onClose} className="btn-secondary flex-1 sm:flex-none">
             Cancelar
           </button>
@@ -597,7 +590,7 @@ function NumberFormSheet({
           />
         </div>
 
-        {error && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700 sm:hidden">{error}</p>}
+        {error && <p className="rounded-xl bg-white px-3 py-2 text-sm font-semibold text-zinc-900 ring-2 ring-zinc-900 sm:hidden">{error}</p>}
       </form>
     </Sheet>
   );

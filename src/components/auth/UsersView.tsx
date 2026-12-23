@@ -44,7 +44,7 @@ export function UsersView({ me, initialUsers }: { me: AppUser; initialUsers: App
             {u.id !== me.id && (
               <button
                 onClick={() => setRemoving(u)}
-                className="btn-secondary h-9 w-9 px-0 text-red-600"
+                className="btn-secondary h-9 w-9 px-0 text-zinc-900"
                 aria-label={`Remover ${u.name}`}
               >
                 <Trash2 className="h-4 w-4" />
@@ -168,7 +168,7 @@ function UserSheet({
           </p>
         )}
         {error && (
-          <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">
+          <p role="alert" className="rounded-xl bg-white px-3 py-2 text-sm font-semibold text-zinc-900 ring-2 ring-zinc-900">
             {error}
           </p>
         )}

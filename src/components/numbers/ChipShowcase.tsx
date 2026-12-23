@@ -33,7 +33,7 @@ export function ChipShowcase() {
   return (
     <div className="mx-auto max-w-4xl space-y-4 px-4 pb-16 pt-6 sm:px-6 sm:pt-8">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wide text-amber-600">Mostruário · só no ambiente de teste</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">Mostruário · só no ambiente de teste</p>
         <h1 className="mt-1 text-[26px] font-semibold tracking-tight text-zinc-900 sm:text-3xl">Chips por operadora</h1>
         <p className="mt-0.5 text-sm text-zinc-500">
           O chip inteiro fica na cor da operadora, com o nome escrito embaixo. Nada disso está publicado ainda.
